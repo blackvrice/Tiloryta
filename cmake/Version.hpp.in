@@ -1,0 +1,16 @@
+#pragma once
+// 생성 파일 (cmake/Version.hpp.in) — 고치지 않는다.
+// ABI: 0.x 는 MINOR 가 바뀌면 C++ ABI 가 호환되지 않는다. 모든 선언은 inline namespace
+// `tiloryta::abi_v<MAJOR>_<MINOR>` 안에 있어 다른 버전의 헤더와 라이브러리를 섞으면 링크 오류가 난다.
+
+#define TILORYTA_VERSION_MAJOR @PROJECT_VERSION_MAJOR@
+#define TILORYTA_VERSION_MINOR @PROJECT_VERSION_MINOR@
+#define TILORYTA_VERSION_PATCH @PROJECT_VERSION_PATCH@
+#define TILORYTA_VERSION_STRING "@PROJECT_VERSION@"
+#define TILORYTA_GIT_COMMIT "@TILORYTA_GIT_COMMIT@"
+#define TILORYTA_ABI_TAG "@PROJECT_VERSION_MAJOR@.@PROJECT_VERSION_MINOR@"
+#define TILORYTA_ABI_NAMESPACE abi_v@PROJECT_VERSION_MAJOR@_@PROJECT_VERSION_MINOR@
+
+#if defined(_MSC_VER)
+#pragma detect_mismatch("tiloryta_abi", TILORYTA_ABI_TAG)
+#endif

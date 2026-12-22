@@ -1,0 +1,32 @@
+{
+  "format": 1,
+  "sdks": {
+    "Axiontela": {
+      "version": "0.3.0",
+      "packages": {
+        "windows-x64-msvc": {
+          "url": "https://github.com/blackvrice/Axiontela/releases/download/v0.3.0/Axiontela-0.3.0-windows-x64-msvc.zip",
+          "sha256": "fcfab6dbdd360a4f5b1f4435147557ebeac2e02264d3f5c1863afde10cc04761"
+        }
+      }
+    },
+    "Serivexa": {
+      "version": "0.2.0",
+      "packages": {
+        "windows-x64-msvc": {
+          "url": "https://github.com/blackvrice/Serivexa/releases/download/v0.2.0/Serivexa-0.2.0-windows-x64-msvc.zip",
+          "sha256": "adaa6a1d01a7891c105091900d27d72c20acfe7171c449a5700df87e9ac11ed6"
+        }
+      }
+    },
+    "Compressoryta": {
+      "version": "0.1.0",
+      "packages": {
+        "windows-x64-msvc": {
+          "url": "https://github.com/blackvrice/Compressoryta/releases/download/v0.1.0/Compressoryta-0.1.0-windows-x64-msvc.zip",
+          "sha256": "482e0afd84f25f08be5283e9c980a3de5a9fea462dc889ac69b7edb53e0f6af4"
+        }
+      }
+    }
+  }
+}

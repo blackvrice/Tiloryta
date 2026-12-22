@@ -1,0 +1,68 @@
+@PACKAGE_INIT@
+
+# Tiloryta 패키지 설정.
+#   find_package(Tiloryta 0.1 CONFIG REQUIRED)                 # 코어만. 다른 SDK 가 필요 없다
+#   target_link_libraries(app PRIVATE Tiloryta::Tiloryta)
+#
+#   find_package(Tiloryta 0.1 CONFIG REQUIRED COMPONENTS IO)   # 파일 · JSON · 압축 · 외부 포맷
+#   target_link_libraries(app PRIVATE Tiloryta::IO)
+#
+# IO 가 정적 라이브러리면 Axiontela @TILORYTA_AXIONTELA_VERSION@ · Serivexa @TILORYTA_SERIVEXA_VERSION@ · Compressoryta @TILORYTA_COMPRESSORYTA_VERSION@ (정확히) 가 링크에 필요하다. 찾는 순서:
+#   1. 이미 있는 타깃   2. CMAKE_PREFIX_PATH · <Name>_DIR
+#   3. sdks.lock.json 에 고정된 압축 파일 (TILORYTA_SDK_ARCHIVE_DIRS 의 폴더 → 내려받기). 끄려면 -DTILORYTA_RESOLVE_SDKS=OFF
+# 공유 라이브러리 패키지는 이미 모두 담고 있어 아무것도 필요 없다.
+
+set(Tiloryta_GIT_COMMIT "@TILORYTA_GIT_COMMIT@")
+set(Tiloryta_LIBRARY_TYPE "@TILORYTA_LIBRARY_TYPE@")
+set(Tiloryta_HAS_IO "@TILORYTA_BUILD_IO@")
+
+include("${CMAKE_CURRENT_LIST_DIR}/TilorytaTargets.cmake")
+set(Tiloryta_Core_FOUND TRUE)
+set(_tlr_targets Tiloryta::Tiloryta)
+
+if("IO" IN_LIST Tiloryta_FIND_COMPONENTS)
+    set(Tiloryta_IO_FOUND FALSE)
+    if(Tiloryta_HAS_IO)
+        set(_tlr_missing "")
+        if(Tiloryta_LIBRARY_TYPE STREQUAL "static")
+            if(NOT DEFINED TILORYTA_RESOLVE_SDKS)
+                set(TILORYTA_RESOLVE_SDKS ON)
+            endif()
+            macro(_tiloryta_need_sdk _name _version _target)
+                if(NOT TARGET ${_target})
+                    find_package(${_name} ${_version} EXACT CONFIG QUIET COMPONENTS ${ARGN})
+                    if(NOT ${_name}_FOUND AND TILORYTA_RESOLVE_SDKS)
+                        include("${CMAKE_CURRENT_LIST_DIR}/SdkDependency.cmake")
+                        tiloryta_find_sdk(${_name} LOCKFILE "${CMAKE_CURRENT_LIST_DIR}/sdks.lock.json" MODE PACKAGE COMPONENTS ${ARGN})
+                    endif()
+                    if(NOT ${_name}_FOUND)
+                        list(APPEND _tlr_missing "${_name} ${_version}")
+                    endif()
+                endif()
+            endmacro()
+            _tiloryta_need_sdk(Axiontela @TILORYTA_AXIONTELA_VERSION@ Axiontela::IO Base IO)
+            _tiloryta_need_sdk(Serivexa @TILORYTA_SERIVEXA_VERSION@ Serivexa::Json Json)
+            _tiloryta_need_sdk(Compressoryta @TILORYTA_COMPRESSORYTA_VERSION@ Compressoryta::Compressoryta)
+        endif()
+        if(NOT _tlr_missing)
+            include("${CMAKE_CURRENT_LIST_DIR}/TilorytaIOTargets.cmake")
+            list(APPEND _tlr_targets Tiloryta::IO)
+            set(Tiloryta_IO_FOUND TRUE)
+        else()
+            list(JOIN _tlr_missing ", " _tlr_missing)
+            set(Tiloryta_NOT_FOUND_MESSAGE "Tiloryta::IO needs ${_tlr_missing} (add them to CMAKE_PREFIX_PATH)")
+        endif()
+    else()
+        set(Tiloryta_NOT_FOUND_MESSAGE "this Tiloryta package was built without the IO component")
+    endif()
+endif()
+
+# 패키지에는 Debug · Release 만 있다: RelWithDebInfo · MinSizeRel 소비자는 Release 를 쓴다 (Debug 런타임과 섞이지 않게)
+set_property(TARGET ${_tlr_targets} PROPERTY MAP_IMPORTED_CONFIG_RELWITHDEBINFO Release)
+set_property(TARGET ${_tlr_targets} PROPERTY MAP_IMPORTED_CONFIG_MINSIZEREL Release)
+foreach(_tlr_c IN LISTS Tiloryta_FIND_COMPONENTS)
+    if(NOT _tlr_c STREQUAL "IO" AND NOT _tlr_c STREQUAL "Core")
+        set(Tiloryta_${_tlr_c}_FOUND FALSE)
+    endif()
+endforeach()
+check_required_components(Tiloryta)
