@@ -133,7 +133,8 @@ file(WRITE "${stage}/manifest.json" "{
 }
 ")
 file(SHA256 "${stage}/manifest.json" mh)
-file(WRITE "${stage}/checksums.sha256" "${checksums}${mh}  manifest.json\n")
+# file(WRITE) 는 Windows 에서 CRLF 로 쓴다. 그러면 sha256sum -c 가 파일 이름 끝의 CR 때문에 실패한다
+file(CONFIGURE OUTPUT "${stage}/checksums.sha256" CONTENT "${checksums}${mh}  manifest.json\n" @ONLY NEWLINE_STYLE LF)
 
 function(make_archive dir)
     get_filename_component(base "${dir}" NAME)
@@ -151,7 +152,7 @@ function(make_archive dir)
     endif()
     file(SHA256 "${out}" h)
     get_filename_component(fname "${out}" NAME)
-    file(WRITE "${out}.sha256" "${h}  ${fname}\n")
+    file(CONFIGURE OUTPUT "${out}.sha256" CONTENT "${h}  ${fname}\n" @ONLY NEWLINE_STYLE LF)
     message(STATUS "package: ${out}")
 endfunction()
 make_archive("${stage}")

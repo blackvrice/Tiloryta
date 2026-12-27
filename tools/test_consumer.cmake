@@ -26,6 +26,16 @@ set(work "${WORK_DIR}/${pkgname}")
 file(REMOVE_RECURSE "${work}")
 file(MAKE_DIRECTORY "${work}")
 
+# sha256sum -c 로 읽을 수 있게 LF 여야 한다
+file(GLOB sums "${PACKAGE_DIR}/checksums.sha256" "${PACKAGE_DIR}.zip.sha256" "${PACKAGE_DIR}.tar.gz.sha256")
+foreach(f IN LISTS sums)
+    file(READ "${f}" hex HEX)
+    string(REGEX MATCHALL ".." bytes "${hex}")
+    if("0d" IN_LIST bytes)
+        message(FATAL_ERROR "checksum file has CRLF line endings: ${f}")
+    endif()
+endforeach()
+
 file(STRINGS "${PACKAGE_DIR}/checksums.sha256" lines)
 foreach(line IN LISTS lines)
     if(line MATCHES "^([0-9a-f]+)  (.+)$")
