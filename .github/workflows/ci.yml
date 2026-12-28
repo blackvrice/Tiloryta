@@ -1,7 +1,6 @@
-# Tiloryta CI — 빌드 · 시험 · 패키지 · 외부 소비자 시험 · 정적 분석.
+# Tiloryta CI — 빌드 · 시험, Windows 는 패키지 · 외부 소비자 시험까지.
 #
-# 주의: 정의만 되어 있고 0.1.0 작성 시점에 원격 러너에서 실행한 적이 없다 (docs/TEST_REPORT.md).
-# Axiontela v0.3.1 · Serivexa v0.2.0 · Compressoryta v0.1.0 의 태그와 Windows 패키지 릴리스가 먼저 있어야 한다 (docs/DEPENDENCIES.md).
+# Axiontela v0.3.1 · Serivexa v0.2.0 · Compressoryta v0.1.0 의 태그와 Windows 패키지 릴리스를 쓴다 (docs/DEPENDENCIES.md).
 # core-only 작업은 다른 SDK 없이 돈다.
 name: ci
 

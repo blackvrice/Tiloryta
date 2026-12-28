@@ -1,6 +1,6 @@
 # 빌드
 
-필요한 것: CMake 3.28, Ninja, C++20 컴파일러. IO 와 도구는 C++23 (`std::expected`): MSVC 19.40+, GCC 14+, Clang 19+.
+필요한 것: CMake 3.28, Ninja, C++20 컴파일러. IO 와 도구는 C++23 (`std::expected`): MSVC 19.40+, GCC 14+, Clang 19+, AppleClang 17 (CI 에서 확인한 버전).
 
 ## Windows
 
@@ -29,8 +29,9 @@ cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DTILORYTA_BUILD_IO=OFF
 cmake --build build && ctest --test-dir build
 ```
 
-IO 까지는 Axiontela 0.3.0 · Serivexa 0.2.0 · Compressoryta 0.1.0 을 소스에서 설치한 뒤 (`-DCMAKE_POSITION_INDEPENDENT_CODE=ON`)
+IO 까지는 Axiontela 0.3.1 · Serivexa 0.2.0 · Compressoryta 0.1.0 을 소스에서 설치한 뒤 (`-DCMAKE_POSITION_INDEPENDENT_CODE=ON`)
 `-DTILORYTA_SDK_MODE=SYSTEM -DCMAKE_PREFIX_PATH=<설치 폴더>` 로 구성한다. `.github/workflows/ci.yml` 에 같은 순서가 있다.
+Serivexa 0.2.0 · Compressoryta 0.1.0 의 잠금 파일은 Axiontela 0.3.0 을 찾으므로, CI 처럼 그 버전을 0.3.1 로 바꾸고 빌드해야 한 벌로 맞는다.
 
 ## 옵션
 

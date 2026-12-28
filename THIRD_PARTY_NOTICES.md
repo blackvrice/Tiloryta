@@ -4,7 +4,7 @@ Tiloryta 자체는 MIT 라이선스다 (LICENSE). 코어 라이브러리에는 �
 
 ## Tiloryta::IO · 명령줄 도구가 쓰는 것
 
-- Axiontela 0.3.0 · Serivexa 0.2.0 · Compressoryta 0.1.0 (같은 저장소 계열). 정적 패키지에는 들어 있지 않고 링크할 때 필요하다.
+- Axiontela 0.3.1 · Serivexa 0.2.0 · Compressoryta 0.1.0 (같은 저장소 계열). 정적 패키지에는 들어 있지 않고 링크할 때 필요하다.
   공유 라이브러리와 `tiloryta` 실행 파일에는 정적으로 포함되어 있다.
 - 그 가운데 Compressoryta 는 zstd · zlib 등 서드파티 코드를 포함한다. 고지 파일은 패키지의 `licenses/Compressoryta/` 에 있다.
 
