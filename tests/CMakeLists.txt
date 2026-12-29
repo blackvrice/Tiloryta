@@ -15,7 +15,7 @@ tiloryta_add_test(tiloryta_unit_tests LABEL unit SOURCES
     unit/test_core.cpp unit/test_coordinate.cpp unit/test_tileset.cpp unit/test_chunk.cpp unit/test_tilemap.cpp
     unit/test_query.cpp unit/test_subgrid.cpp unit/test_autotile.cpp unit/test_editing.cpp
     unit/test_rendering.cpp unit/test_navigation.cpp unit/test_validation.cpp unit/test_binary.cpp
-    unit/test_allocation.cpp)
+    unit/test_allocation.cpp unit/test_v0_2.cpp)
 tiloryta_add_test(tiloryta_world_tests LABEL integration SOURCES integration/test_world.cpp regression/test_golden.cpp)
 
 if(TILORYTA_BUILD_IO)

@@ -15,6 +15,7 @@
 #include <tiloryta/map/Tilemap.hpp>
 #include <tiloryta/navigation/NavigationData.hpp>
 #include <tiloryta/query/MapQuery.hpp>
+#include <tiloryta/query/PathQuery.hpp>
 #include <tiloryta/rendering/RenderData.hpp>
 #include <tiloryta/serialization/Binary.hpp>
 #include <tiloryta/terrain/SubGrid.hpp>

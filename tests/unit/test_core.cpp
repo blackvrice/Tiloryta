@@ -7,7 +7,7 @@ using namespace testutil;
 
 TEST_CASE("version: 헤더와 라이브러리가 같다") {
     CHECK(libraryVersion() == Version{TILORYTA_VERSION_MAJOR, TILORYTA_VERSION_MINOR, TILORYTA_VERSION_PATCH});
-    CHECK(libraryVersionString() == "0.1.0");
+    CHECK(libraryVersionString() == "0.2.0");
 }
 TEST_CASE("properties: 넣고 바꾸고 지운다") {
     Properties p;
